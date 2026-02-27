@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basic Web Video Editor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Basic Web Video Editor (MVP)</h1>
+        <p>Features: cut editing, subtitles, video/audio fade in-out, volume control</p>
+      </header>
+
+      <section class="card">
+        <h2>1. Project</h2>
+        <div class="row">
+          <input id="projectName" type="text" placeholder="Project name" />
+          <button id="createProjectBtn" type="button">Create Project</button>
+        </div>
+        <p id="projectInfo" class="mono">No project selected.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Upload Video</h2>
+        <form id="uploadForm" class="row">
+          <input id="videoFile" name="video" type="file" accept="video/*" required />
+          <button type="submit">Upload</button>
+        </form>
+        <video id="videoPreview" controls></video>
+      </section>
+
+      <section class="card">
+        <h2>3. Cut Segments</h2>
+        <p class="hint">Segments are rendered in list order.</p>
+        <div id="segments" class="list"></div>
+        <button id="addSegmentBtn" type="button">Add Segment</button>
+      </section>
+
+      <section class="card">
+        <h2>4. Subtitles</h2>
+        <div id="subtitles" class="list"></div>
+        <button id="addSubtitleBtn" type="button">Add Subtitle</button>
+      </section>
+
+      <section class="card">
+        <h2>5. Effects</h2>
+        <div class="effects-grid">
+          <label>
+            Video Fade In (sec)
+            <input id="videoFadeInSec" type="number" min="0" step="0.1" value="0" />
+          </label>
+          <label>
+            Video Fade Out (sec)
+            <input id="videoFadeOutSec" type="number" min="0" step="0.1" value="0" />
+          </label>
+          <label>
+            Audio Fade In (sec)
+            <input id="audioFadeInSec" type="number" min="0" step="0.1" value="0" />
+          </label>
+          <label>
+            Audio Fade Out (sec)
+            <input id="audioFadeOutSec" type="number" min="0" step="0.1" value="0" />
+          </label>
+          <label>
+            Volume (0-3)
+            <input id="volume" type="range" min="0" max="3" step="0.05" value="1" />
+            <span id="volumeValue">1.00</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>6. Save & Render</h2>
+        <div class="row">
+          <button id="saveTimelineBtn" type="button">Save Timeline</button>
+          <button id="renderBtn" type="button">Render MP4</button>
+        </div>
+        <pre id="status"></pre>
+        <div id="renderOutput"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+

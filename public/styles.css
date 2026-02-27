@@ -1,0 +1,158 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+header p {
+  margin: 8px 0 0;
+  color: #94a3b8;
+}
+
+.card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+input,
+button {
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0b1220;
+  color: #e2e8f0;
+  padding: 8px 10px;
+}
+
+input[type="text"],
+input[type="number"] {
+  min-width: 140px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #64748b;
+}
+
+.danger {
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+
+.hint {
+  margin: 8px 0;
+  color: #94a3b8;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+#videoPreview {
+  margin-top: 10px;
+  width: 100%;
+  max-height: 380px;
+  background: #020617;
+  border-radius: 8px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.list-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 160px)) 1fr auto;
+  gap: 8px;
+}
+
+#segments .list-row {
+  grid-template-columns: repeat(2, minmax(120px, 180px)) auto;
+}
+
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+#status {
+  min-height: 48px;
+  margin: 10px 0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #0b1220;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#renderOutput {
+  display: grid;
+  gap: 10px;
+}
+
+#renderOutput a {
+  color: #93c5fd;
+}
+
+#renderOutput video {
+  width: 100%;
+  max-height: 380px;
+  border-radius: 8px;
+  background: #020617;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 14px;
+  }
+
+  .list-row,
+  #segments .list-row {
+    grid-template-columns: 1fr;
+  }
+}
+
